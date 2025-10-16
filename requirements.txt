@@ -1,0 +1,4 @@
+pyeda
+scikit-learn
+click 
+numpy
