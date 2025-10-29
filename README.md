@@ -186,6 +186,17 @@ python3 run_me.py show-features random_function.txt
 ```
 che stampa le feature generate da una o più tabelle. Questo comando usa al suo interno `get_feature_names` e `get_feature_vector`.
 
+
+### Funzione da imparare
+
+La funzione che il modello di machine learning deve imparare come scegliere la variabile con cui decomporre la tabella di verità partendo dal vettore di feature (non dalla tabella di verità stessa perchè troppo grande), 
+$$f(\text{features}) = x, \qquad x \text{ miglior variabile per decomporre la funzione}.$$
+
+Per questo dobbiamo creare diversi dataset, uno per ogni "numero di variabili" da 5 a 10 (una funzione di 4 o meno variabili si semplifica in modo esatto ed efficiente con Karnaugh), del tipo $\{(x, y)\}$ dove $x$ è il vettore di feature della tabella di verità e $y$ è il nome o indice della variabile che porta alla miglior decomposizione di Shannon. 
+
+Una volta ottenuti i dataset $D_5, D_6, ..., D_{10}$ occorre allenare altrettanti modelli (consiglio random forest). 
+
+
 ## Utilizzo desiderato
 
 Questi metodi sono ancora da completare. Deve risultare il seguente funzionamento. 
